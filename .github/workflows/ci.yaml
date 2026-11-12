@@ -12,7 +12,7 @@ permissions:
 
 env:
   AWS_REGION: us-east-1
-  ECR_REPOSITORY: dev-shopsphere-notification-service
+  ECR_REPOSITORY: shopsphere-notification-service
   GITOPS_REPOSITORY: Johnson9393/shopsphere-gitops
 
 jobs:
