@@ -1,5 +1,24 @@
 # Notification service
 
+
+
+![Traffic from DNS to the pod](docs/traffic.svg)
+
+![Infrastructure availability, scale, and failure](docs/platform.svg)
+
+![DevSecOps pipeline](docs/pipeline.svg)
+
+
+This service listens on port 8006. This service consumes Amazon MQ. There is no SQL migration. A change is a new image only.
+
+## How to verify this service
+
+1. Open a pull request. Gitleaks, tests, Helm lint, the repository scan, and the image scan must be green. The image is not pushed.
+2. Merge to `main`. The pipeline scans again, writes the SBOM, pushes `shopsphere-notification-service`, signs it, and updates only `values/dev.yaml`.
+3. In Argo CD at `https://argocd.dev.infralabx.space`, the dev application syncs. After Argo syncs, the pods are Ready. Open the queue console with `scripts/mq-tunnel.sh` from the infra repository.
+4. QA, UAT, pre-prod, and prod move only by a pull request in shopsphere-gitops. Prod still needs a person to press Sync.
+
+Account numbers in these pictures are masked. Non-prod ends in 7726. Prod ends in 6823. Management ends in 5105.
 The notification service sends the order email. It is a Python service and listens on port 8006. It consumes order events and sends mail through Amazon SES.
 
 
