@@ -20,7 +20,7 @@ This service listens on port 8006. This service consumes Amazon MQ. There is no 
 
 Account numbers in these pictures are masked. Non-prod ends in 7726. Prod ends in 6823. Management ends in 5105.
 
-Every environment in both accounts has the same shape. ECR images and the private image bucket are copied to `us-west-1` as well as across accounts. Database, Redis, queue, and JWT passwords rotate every 30 days through a Lambda in that environment. The shop does not accept file uploads, so there is no virus-scanning function.
+Every environment in both accounts has the same shape. ECR images and the private image bucket are copied to `us-west-1` as well as across accounts. Database, Redis, queue, and JWT passwords rotate every 7 days through a Lambda in that environment. The shop does not accept file uploads, so there is no virus-scanning function.
 
 The notification service sends the order email. It is a Python service and listens on port 8006. It consumes order events and sends mail through Amazon SES.
 
