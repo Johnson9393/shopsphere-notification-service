@@ -5,3 +5,6 @@ replicaCount: 2
 service:
   port: 8006
 containerPort: 8006
+projectName: shopsphere
+environment: dev
+secretStore: shopsphere
