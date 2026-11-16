@@ -6,3 +6,7 @@ shopsphere:
     bootstrap: ${KAFKA_BOOTSTRAP:localhost:9098}
     registry: ${GLUE_REGISTRY:dev-shopsphere}
     region: ${AWS_REGION:us-east-1}
+
+logging:
+  pattern:
+    level: "trace_id=%mdc{trace_id} span_id=%mdc{span_id} %5p"
