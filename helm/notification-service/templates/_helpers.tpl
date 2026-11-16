@@ -2,27 +2,21 @@
 {{- .Chart.Name }}
 {{- end }}
 
-{{- define "app.queueEnv" -}}
-- name: RABBITMQ_TLS
+{{- define "app.runtimeEnv" -}}
+- name: SERVER_PORT
+  value: "8006"
+- name: AWS_REGION
+  value: {{ .Values.awsRegion | default "us-east-1" | quote }}
+- name: KAFKA_ENABLED
   value: "true"
-- name: RABBITMQ_HOST
+- name: KAFKA_BOOTSTRAP
   valueFrom:
     secretKeyRef:
-      name: notification-queue
-      key: host
-- name: RABBITMQ_PORT
+      name: kafka
+      key: bootstrap
+- name: GLUE_REGISTRY
   valueFrom:
     secretKeyRef:
-      name: notification-queue
-      key: port
-- name: RABBITMQ_USER
-  valueFrom:
-    secretKeyRef:
-      name: notification-queue
-      key: username
-- name: RABBITMQ_PASSWORD
-  valueFrom:
-    secretKeyRef:
-      name: notification-queue
-      key: password
+      name: kafka
+      key: registry
 {{- end }}

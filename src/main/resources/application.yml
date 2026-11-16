@@ -1,0 +1,8 @@
+server:
+  port: ${SERVER_PORT:8006}
+shopsphere:
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}
+    bootstrap: ${KAFKA_BOOTSTRAP:localhost:9098}
+    registry: ${GLUE_REGISTRY:dev-shopsphere}
+    region: ${AWS_REGION:us-east-1}

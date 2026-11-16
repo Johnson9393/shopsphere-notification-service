@@ -8,3 +8,4 @@ containerPort: 8006
 projectName: shopsphere
 environment: dev
 secretStore: shopsphere
+awsRegion: us-east-1
